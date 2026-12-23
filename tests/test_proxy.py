@@ -164,7 +164,7 @@ class ProxyTestCase(unittest.IsolatedAsyncioTestCase):
         home = await self.client.get("/")
         self.assertEqual(home.status_code, 200)
         self.assertIn("LLM inference endpoint.", home.text)
-        self.assertIn("Contact the owner for access", home.text)
+        self.assertIn("Contact the owner for access.", home.text)
         self.assertNotIn("loginOverlay", home.text)
         dashboard = await self.client.get("/ui")
         self.assertEqual(dashboard.status_code, 200)
