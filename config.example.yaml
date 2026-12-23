@@ -1,0 +1,39 @@
+server:
+  host: "0.0.0.0"
+  port: 4000
+  db_path: "data/usage.db"
+
+omlx:
+  url: "http://127.0.0.1:8000"        # Set to your local oMLX host/port
+  api_key: "${OMLX_API_KEY}"          # Optional: loaded from env or .env if oMLX requires auth
+  active_alias: "local-active"        # Virtual model that always routes to the loaded local model
+  model_prefix: "omlx/"               # Prefix shown in /v1/models (both prefixed & unprefixed calls work)
+  heavy_types:
+    - "llm"
+    - "vlm"
+  unload_before_swap: true            # Unload previous heavy model before loading another
+  treat_pinned_as_owner_lock: true    # Treat models pinned in oMLX UI as owner-locked
+  model_info_overrides: {}            # Optional per-model overrides for /v1/model/info
+
+# Reference paid-API pricing (USD per 1M tokens) used to estimate cost saved locally.
+# Seeded into SQLite on first run and editable live from the dashboard Pricing tab.
+pricing:
+  reference_label: "Paid API Equivalent"
+  default_input_cost_per_1m: 0.0
+  default_output_cost_per_1m: 0.0
+  model_overrides:
+    # "Qwen3-32B-4bit":
+    #   label: "vs. Paid API"
+    #   input_cost_per_1m: 2.50
+    #   cached_input_cost_per_1m: 0.25   # Optional: separate rate for cache-hit input tokens
+    #   output_cost_per_1m: 10.00
+
+# Seeded into SQLite on first run; manage keys afterward in the dashboard at /ui
+api_keys:
+  - name: "Owner"
+    key: "sk-owner-change-me"
+    role: "owner"
+
+  - name: "Friend 1"
+    key: "sk-friend-1-change-me"
+    role: "friend"
